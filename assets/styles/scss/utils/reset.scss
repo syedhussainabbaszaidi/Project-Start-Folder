@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+:root {
+  --primary-color: #15578B;
+  --white: #fff;
+  --urbanist: "Urbanist", sans-serif;
+}
+
+.urbanist {
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  font-family: var(--urbanist);
+}
+
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+.primary-title {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #232323;
+
+  span {
+    color: #15578B;
+  }
+
+  &.white {
+    color: var(--white);
+  }
+
+}
+
+.desc {
+  font-size: clamp(14px, 4vw, 16px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #232323B2;
+}
+
+
+.primary-btn {
+  background: var(--primary-color);
+  border-radius: 50px;
+  padding: 4px 12px;
+  color: var(--white);
+  border: 7px solid rgba(167, 167, 167, 0.1019607843);
+  display: block;
+  max-width: max-content;
+  font-weight: 500;
+
+  &:hover {
+    color: var(--white);
+  }
+}
+
+
+.secondary-btn {
+  background: var(--primary-color);
+  border-radius: 10px;
+  padding: 5px 12px;
+  color: var(--white);
+  border: 7px solid rgba(167, 167, 167, 0.1);
+  max-width: max-content;
+  display: flex;
+  gap: 10px;
+  font-weight: 500;
+
+  .arrow-btn {
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+    height: 24px;
+    width: 24px;
+
+    img {
+      transition: 0.4s;
+      position: absolute;
+      top: 6px;
+    }
+
+    .firstImage {
+      left: 0;
+    }
+
+    .secondImage {
+      left: 110%;
+    }
+  }
+
+  &:hover {
+    color: var(--white);
+
+    .arrow-btn {
+      .firstImage {
+        left: -110%;
+      }
+
+      .secondImage {
+        left: 0;
+      }
+    }
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+
+  .offer-arrows .swiper-button-next,
+  .offer-arrows .swiper-button-prev {
+    width: 40px !important;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .offer-arrows {
+    margin-top: 20px !important;
+  }
+}
+
+
+.fix-social {
+  position: fixed;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  right: 20px;
+  z-index: 99;
+
+  a {
+    &:nth-child(2) {
+      background-color: var(--primary-color);
+      border-radius: 50px;
+      border: 1px solid var(--white);
+      color: var(--white);
+      font-size: 17px;
+      display: block;
+      padding: 4px 18px;
+    }
+  }
+}
+
+.mainDropdown {
+  > a {
+    &.active {
+      &::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        display: block;
+        pointer-events: unset;
+      }
+    }
+  }
+}
+
+body.active {
+    overflow: hidden;
+}
